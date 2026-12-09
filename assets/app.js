@@ -1,55 +1,184 @@
-/* درب — تلوين شريط المجالات حسب القسم اللي بتقراه */
+/* ==========================================================================
+   درب — الفلتر بيقرا من الرابط، والرجوع في المتصفح بيرجّع الفلتر اللي قبله
+   ========================================================================== */
 (function () {
   'use strict';
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('.jump__a'));
-  if (!links.length) return;
+  var doc = document;
+  var root = doc.documentElement;
 
-  var byId = {};
-  links.forEach(function (a) {
-    var id = a.getAttribute('href').slice(1);
-    byId[id] = a;
+  root.classList.add('js');
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var CATS = {
+    restaurants: 'مطاعم وكافيهات',
+    education: 'تعليم وحضانات',
+    fitness: 'رياضة ولياقة',
+    beauty: 'حلاقة وتجميل',
+    stores: 'متاجر',
+    property: 'عقارات وتشطيبات',
+    events: 'مناسبات',
+    services: 'خدمات',
+    invitations: 'دعوات إلكترونية'
+  };
+
+  var cards = Array.prototype.slice.call(doc.querySelectorAll('.card'));
+  var pills = Array.prototype.slice.call(doc.querySelectorAll('[data-cat]'));
+  var statusEl = doc.getElementById('works-status');
+  var worksEl = doc.getElementById('works');
+  var baseTitle = doc.title;
+  var current = '';
+
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) {
+      return '٠١٢٣٤٥٦٧٨٩'[Number(d)];
+    });
+  }
+
+  /* ---------- الرابط ---------- */
+
+  function catFromUrl() {
+    var m = /[?&]c=([^&#]*)/.exec(window.location.search);
+    if (!m) return '';
+    var v;
+    try {
+      v = decodeURIComponent(m[1]);
+    } catch (e) {
+      v = m[1];
+    }
+    return Object.prototype.hasOwnProperty.call(CATS, v) ? v : '';
+  }
+
+  function urlFor(cat) {
+    var q = window.location.search.replace(/^\?/, '').split('&').filter(function (part) {
+      return part && part.indexOf('c=') !== 0;
+    });
+    if (cat) q.push('c=' + encodeURIComponent(cat));
+    return window.location.pathname + (q.length ? '?' + q.join('&') : '') + window.location.hash;
+  }
+
+  /* ---------- تطبيق الفلتر ---------- */
+
+  function apply(cat, opts) {
+    opts = opts || {};
+    var known = cat && Object.prototype.hasOwnProperty.call(CATS, cat);
+    current = known ? cat : '';
+    var shown = 0;
+
+    cards.forEach(function (card, i) {
+      var match = !current || card.getAttribute('data-cat') === current;
+      if (match) {
+        shown++;
+        card.hidden = false;
+        if (opts.animate !== false && !reduced.matches) {
+          card.style.setProperty('--i', String(shown % 6));
+          card.classList.remove('is-in');
+          /* إعادة تشغيل الحركة من غير ما نلمس الـ layout أكتر من مرة */
+          void card.offsetWidth;
+          card.classList.add('is-in');
+        } else {
+          card.classList.add('is-in');
+        }
+      } else {
+        card.hidden = true;
+        card.classList.remove('is-in');
+      }
+      card.style.setProperty('--i', String(i % 6));
+    });
+
+    pills.forEach(function (pill) {
+      var isAll = pill.getAttribute('data-cat') === '';
+      var on = isAll ? !current : pill.getAttribute('data-cat') === current;
+      pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    if (statusEl) {
+      statusEl.textContent = current
+        ? 'بنعرض ' + ar(shown) + ' من ' + ar(cards.length) + ' نموذج في ' + CATS[current] + '.'
+        : 'بنعرض كل الـ ' + ar(cards.length) + ' نموذج.';
+    }
+
+    doc.title = current ? CATS[current] + ' — درب' : baseTitle;
+
+    if (opts.push) {
+      window.history.pushState({ c: current }, '', urlFor(current));
+    }
+  }
+
+  function goToWorks(smooth) {
+    if (!worksEl) return;
+    var headH = doc.querySelector('.head');
+    var off = (headH ? headH.offsetHeight : 60) + 6;
+    var y = worksEl.getBoundingClientRect().top + window.pageYOffset - off;
+    window.scrollTo({ top: y, behavior: smooth && !reduced.matches ? 'smooth' : 'auto' });
+  }
+
+  /* ---------- الفلاتر ---------- */
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function (e) {
+      e.preventDefault();
+      var cat = pill.getAttribute('data-cat') || '';
+      if (cat === current) return;
+      apply(cat, { push: true });
+      /* لو الفلتر فوق خالص، ننزّل عليه بلطف */
+      if (worksEl && worksEl.getBoundingClientRect().top < 0) goToWorks(true);
+    });
   });
 
-  var sections = Object.keys(byId)
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
+  window.addEventListener('popstate', function () {
+    apply(catFromUrl(), { animate: true });
+    if (catFromUrl()) goToWorks(false);
+  });
 
-  if (!sections.length) return;
+  /* ---------- أول تحميل ---------- */
 
-  function setActive(id) {
-    links.forEach(function (a) {
-      a.classList.toggle('is-on', a === byId[id]);
+  var initial = catFromUrl();
+  apply(initial, { animate: false });
+
+  if (initial) {
+    window.addEventListener('load', function () {
+      goToWorks(true);
     });
   }
 
+  /* ---------- ظهور العناصر مع التمرير ---------- */
+
+  var rv = Array.prototype.slice.call(doc.querySelectorAll('.rv'));
+
+  if ('IntersectionObserver' in window && rv.length) {
+    if (reduced.matches) {
+      rv.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
+      rv.forEach(function (el) { io.observe(el); });
+    }
+  } else {
+    rv.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- هيدر ---------- */
+
+  var head = doc.querySelector('.head');
   var ticking = false;
-
-  function update() {
-    ticking = false;
-    var navH = document.querySelector('.jump');
-    var offset = (navH ? navH.offsetHeight : 60) + 16;
-    var y = window.scrollY + offset + 1;
-    var current = sections[0].id;
-    sections.forEach(function (s) {
-      if (s.offsetTop <= y) current = s.id;
-    });
-    setActive(current);
-  }
 
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(update);
+    window.requestAnimationFrame(function () {
+      if (head) head.classList.toggle('is-scrolled', window.pageYOffset > 12);
+      ticking = false;
+    });
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  links.forEach(function (a) {
-    a.addEventListener('click', function () {
-      setActive(a.getAttribute('href').slice(1));
-    });
-  });
-
-  update();
+  onScroll();
 })();
