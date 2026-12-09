@@ -182,3 +182,14 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
+
+  /* ---------- صور الكروت: fade-in بعد التحميل ---------- */
+  (function () {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.card__art img'));
+    function ready(img) { img.classList.add('is-ready'); }
+    imgs.forEach(function (img) {
+      if (img.complete && img.naturalWidth) { ready(img); return; }
+      img.addEventListener('load', function () { ready(img); });
+      img.addEventListener('error', function () { ready(img); });
+    });
+  })();

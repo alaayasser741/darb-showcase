@@ -15,7 +15,6 @@
   --line: rgba(242, 237, 228, 0.11);
   --line-strong: rgba(242, 237, 228, 0.2);
   --display: 'Aref Ruqaa', 'Amiri', Georgia, serif;
-  --brand: 'Thmanyah Serif Display', 'Aref Ruqaa', Georgia, serif;
   --body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --wrap: min(1180px, calc(100% - 40px));
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
@@ -126,7 +125,7 @@ p { margin: 0; }
 }
 
 .brand__word {
-  font-family: var(--brand);
+  font-family: var(--display);
   font-weight: 700;
   font-size: 26px;
   line-height: 1;
@@ -239,10 +238,8 @@ p { margin: 0; }
 
 .hero__mark {
   display: block;
-  font-family: var(--brand);
-  font-weight: 900;
-  padding-inline: 0.1em;
-  margin-inline: -0.1em;
+  font-family: var(--display);
+  font-weight: 700;
   font-size: clamp(100px, 19vw, 208px);
   line-height: 0.92;
   letter-spacing: -0.01em;
@@ -801,7 +798,7 @@ p { margin: 0; }
 .foot__brand svg { width: 26px; height: 26px; color: var(--gold); }
 
 .foot__brand b {
-  font-family: var(--brand);
+  font-family: var(--display);
   font-weight: 700;
   font-size: 19px;
   line-height: 1;
@@ -876,4 +873,49 @@ p { margin: 0; }
   .hero__route path { animation: none; }
   .card:hover { transform: none; }
   .card:hover .card__art svg { transform: none; }
+}
+
+/* ---------- شاشة التحميل (بتشتغل بس لما الجافاسكريبت شغال) ---------- */
+#boot { display: none; }
+html.js #boot {
+  display: flex; align-items: center; justify-content: center;
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--ink);
+  transition: opacity 0.42s var(--ease), visibility 0.42s var(--ease);
+}
+html.js.fonts-ready #boot { opacity: 0; visibility: hidden; pointer-events: none; }
+.boot__mark {
+  width: clamp(64px, 12vw, 96px); height: auto; color: var(--gold);
+  animation: boot-pulse 1.6s ease-in-out infinite;
+}
+@keyframes boot-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* النص ما يظهرش بالخط الافتراضي: بيتخبى لحد ما الخطوط تجهز */
+html.js .hero__mark,
+html.js .brand__word,
+html.js .foot__brand b,
+html.js .hero__tag,
+html.js .section__h,
+html.js .section__num,
+html.js .facts b { visibility: hidden; }
+html.js.fonts-ready .hero__mark,
+html.js.fonts-ready .brand__word,
+html.js.fonts-ready .foot__brand b,
+html.js.fonts-ready .hero__tag,
+html.js.fonts-ready .section__h,
+html.js.fonts-ready .section__num,
+html.js.fonts-ready .facts b { visibility: visible; }
+
+/* صور الكروت: خلفية غامقة ثابتة + fade-in */
+html.js .card__art img { opacity: 0; transition: opacity 0.55s var(--ease), transform 1.4s var(--ease); }
+html.js .card__art img.is-ready { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js #boot { transition: none; }
+  .boot__mark { animation: none; opacity: 1; transform: none; }
+  html.js .card__art img { transition: none; opacity: 1; }
+  html.js .card__art img.is-ready { opacity: 1; }
 }

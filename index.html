@@ -25,9 +25,34 @@
 <meta name="twitter:image" content="https://alaayasser741.github.io/darb-showcase/assets/og.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/ArefRuqaa-700-arabic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSansArabic-300-arabic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" crossorigin>
+<script>
+(function () {
+  var h = document.documentElement;
+  h.className += ' js';
+  var done = false;
+  function finish() {
+if (done) return;
+done = true;
+h.className += ' fonts-ready';
+var b = document.getElementById('boot');
+if (b) { b.setAttribute('aria-hidden', 'true'); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 700); }
+  }
+  setTimeout(finish, 1500);
+  if (document.fonts && document.fonts.ready) {
+document.fonts.ready.then(finish).catch(finish);
+  } else {
+finish();
+  }
+  window.addEventListener('load', function () { setTimeout(finish, 60); });
+})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "درب", "alternateName": "Darb Studio", "url": "https://alaayasser741.github.io/darb-showcase/", "image": "https://alaayasser741.github.io/darb-showcase/assets/og.png", "description": "استوديو تصميم وتطوير مواقع للمشاريع الصغيرة في المنصورة والدقهلية.", "areaServed": ["المنصورة", "طلخا", "الدقهلية", "مصر"], "email": "alaayasser2018@gmail.com", "knowsLanguage": ["ar", "en"]}</script>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><svg class="boot__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg></div>
 
 <header class="head">
   <div class="wrap head__in">
