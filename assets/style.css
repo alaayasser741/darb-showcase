@@ -261,7 +261,11 @@ p { margin: 0; }
   font-size: clamp(100px, 19vw, 208px);
   line-height: 0.92;
   letter-spacing: -0.01em;
+  /* الهوامش السالبة بتشيل المسافة الزيادة، والحشوة بتوسّع صندوق الخلفية
+     عشان ذيل الحرف ما يتقصّش مع background-clip: text */
   padding-block-start: 0.06em;
+  padding-block-end: 0.34em;
+  margin-block-end: -0.34em;
   background: linear-gradient(168deg, #F7F2E9 6%, #C8A96A 78%, #9C7F45 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -574,15 +578,28 @@ p { margin: 0; }
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--ink-2);
+  border-block-end: 1px solid var(--line);
 }
 
-.card__art svg {
+.card__art img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top center;
   transition: transform 1.4s var(--ease);
 }
 
-.card:hover .card__art svg { transform: scale(1.045); }
+/* إطار رفيع بهوية درب فوق الكوفر، وتدرّج خفيف بيدوّب الصورة في جسم الكارت */
+.card__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(200, 169, 106, 0.16);
+  background: linear-gradient(180deg, rgba(11, 14, 15, 0) 62%, rgba(11, 14, 15, 0.42) 100%);
+}
+
+.card:hover .card__art img { transform: scale(1.045); }
 
 .card__body {
   display: flex;
