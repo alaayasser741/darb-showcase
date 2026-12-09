@@ -49,6 +49,60 @@
   src: url('assets/fonts/Marhey-700-arabic.woff2') format('woff2'); }
 @font-face { font-family: 'Reem Kufi'; font-style: normal; font-weight: 700; font-display: swap;
   src: url('assets/fonts/ReemKufi-700-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Thmanyah Serif Display'; font-style: normal; font-weight: 300; font-display: swap;
+  src: url('assets/fonts/thmanyah/thmanyah-serif-display-light.woff2') format('woff2'); }
+@font-face { font-family: 'Thmanyah Serif Display'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('assets/fonts/thmanyah/thmanyah-serif-display-regular.woff2') format('woff2'); }
+@font-face { font-family: 'Thmanyah Serif Display'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('assets/fonts/thmanyah/thmanyah-serif-display-medium.woff2') format('woff2'); }
+@font-face { font-family: 'Thmanyah Serif Display'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('assets/fonts/thmanyah/thmanyah-serif-display-bold.woff2') format('woff2'); }
+@font-face { font-family: 'Thmanyah Serif Display'; font-style: normal; font-weight: 900; font-display: swap;
+  src: url('assets/fonts/thmanyah/thmanyah-serif-display-black.woff2') format('woff2'); }
+
+/* ---------- ثمانية سيريف ---------- */
+.tm { border-block-start: 1px solid var(--line); padding-block: clamp(30px, 4vw, 54px) clamp(10px, 2vw, 18px); }
+.tm__head { margin-block-end: clamp(18px, 2.6vw, 28px); }
+.tm__h { margin: 0 0 8px; font-family: 'Thmanyah Serif Display'; font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.5; color: var(--paper); }
+.tm__sub { margin: 0; max-width: 58ch; font-size: 15px; color: var(--paper-soft); }
+.tm__sub b { color: var(--gold); font-weight: 500; }
+.tm__lat { letter-spacing: 0.02em; }
+.tm-w__lat { color: var(--paper-soft); letter-spacing: 0.04em; }
+.tm-label { margin: 0 0 10px; font-size: 12.5px; letter-spacing: 0.06em; color: var(--gold); }
+.tm-weights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 3vw, 34px); margin-block-end: clamp(24px, 3.4vw, 40px); }
+.tm-w { border-top: 1px solid var(--line); padding-block: clamp(8px, 1.4vw, 16px) clamp(10px, 1.8vw, 18px); }
+.tm-w__num { display: block; font-size: 12.5px; color: var(--paper-soft); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.tm-w__word {
+  margin: 0; font-family: 'Thmanyah Serif Display'; line-height: 1.06;
+  font-size: clamp(58px, 9vw, 116px); padding-block: 0.06em 0.12em;
+  background: linear-gradient(168deg, #F7F2E9 6%, #C8A96A 78%, #9C7F45 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tm-hero { border-top: 1px solid var(--line); padding-block: clamp(14px, 2.2vw, 22px) clamp(20px, 3vw, 32px); }
+.tm-hero__line {
+  margin: 0; font-family: 'Thmanyah Serif Display'; font-weight: 400;
+  font-size: clamp(26px, 4.2vw, 52px); line-height: 1.55; color: var(--paper); max-width: 22ch;
+}
+.tm-locks { display: grid; gap: clamp(12px, 2vw, 18px); grid-template-columns: 1fr; border-top: 1px solid var(--line); padding-block-start: clamp(16px, 2.4vw, 24px); }
+.lock { margin: 0; }
+.lock__box {
+  display: flex; align-items: center; justify-content: center;
+  min-height: clamp(112px, 15vw, 168px); padding: clamp(14px, 2.4vw, 26px);
+  border: 1px solid var(--line); border-radius: 14px;
+  background: radial-gradient(120% 140% at 50% 0%, rgba(200, 169, 106, 0.07), rgba(0, 0, 0, 0) 62%), #0A0D0E;
+}
+.lock__cap { margin: 8px 0 0; font-size: 13px; color: var(--paper-soft); text-align: center; }
+.lock__word {
+  margin: 0; font-family: 'Thmanyah Serif Display'; font-weight: 700;
+  font-size: clamp(40px, 6vw, 74px); line-height: 1.1; color: var(--paper);
+  display: inline-flex; align-items: center; gap: 0;
+}
+.lock__word .mono { width: 0.44em; height: 0.44em; color: var(--gold); margin-inline: 0.015em 0.03em; }
+.lock__box--row .mono { width: clamp(34px, 4.4vw, 54px); height: clamp(34px, 4.4vw, 54px); color: var(--gold); margin-inline-end: clamp(8px, 1.2vw, 14px); }
+.lock__box--stack { flex-direction: column; }
+.lock__box--stack .mono { width: clamp(34px, 4.4vw, 54px); height: clamp(34px, 4.4vw, 54px); color: var(--gold); margin-block-end: 8px; }
+@media (min-width: 760px) { .tm-locks { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tm-weights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
 
 :root {
   --ink: #0B0E0F;
@@ -147,6 +201,43 @@ body {
     <p>سبع خطوط عربية عرض لكلمة «درب»، كل واحد في صفه، ومعاه سطر الهيرو بتاعه، على نفس الهوية الغامقة والذهبي عشان المقارنة تبقى عادلة.</p>
     <p class="hint">افتح الصفحة من الموبايل كمان قبل ما تختار — الخط اللي بيكسب على الشاشة الكبيرة مش دايمًا بيكسب على الموبايل.</p>
   </div>
+
+  <section class="tm" id="thmanyah">
+    <div class="tm__head">
+      <h2 class="tm__h">ثمانية سيريف</h2>
+      <p class="tm__sub"><span dir="ltr" class="tm__lat">Thmanyah Serif Display</span> — خمسة أوزان: ٣٠٠ و٤٠٠ و٥٠٠ و٧٠٠ و٩٠٠، <b>مستضافة جوّا الريبو</b>، صفر طلبات برّه.</p>
+    </div>
+
+    <p class="tm-label">كلمة درب في الأوزان</p>
+    <div class="tm-weights">
+      <div class="tm-w"><span class="tm-w__num">٣٠٠ <span dir="ltr" class="tm-w__lat">Light</span></span><p class="tm-w__word" style="font-weight:300">درب</p></div>
+      <div class="tm-w"><span class="tm-w__num">٤٠٠ <span dir="ltr" class="tm-w__lat">Regular</span></span><p class="tm-w__word" style="font-weight:400">درب</p></div>
+      <div class="tm-w"><span class="tm-w__num">٧٠٠ <span dir="ltr" class="tm-w__lat">Bold</span></span><p class="tm-w__word" style="font-weight:700">درب</p></div>
+      <div class="tm-w"><span class="tm-w__num">٩٠٠ <span dir="ltr" class="tm-w__lat">Black</span></span><p class="tm-w__word" style="font-weight:900">درب</p></div>
+    </div>
+
+    <div class="tm-hero">
+      <p class="tm-label">سطر الهيرو كامل</p>
+      <p class="tm-hero__line">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </div>
+
+    <p class="tm-label">لوك-أب اللوجو — ٣ تركيبات</p>
+    <div class="tm-locks">
+      <figure class="lock">
+        <div class="lock__box lock__box--row"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg><p class="lock__word" style="font-weight:700">درب</p></div>
+        <figcaption class="lock__cap">أفقي</figcaption>
+      </figure>
+      <figure class="lock">
+        <div class="lock__box lock__box--stack"><svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg><p class="lock__word" style="font-weight:700">درب</p></div>
+        <figcaption class="lock__cap">فوق بعض</figcaption>
+      </figure>
+      <figure class="lock">
+        <div class="lock__box"><p class="lock__word" style="font-weight:700">در<svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>ب</p></div>
+        <figcaption class="lock__cap">الأيقونة جوه الكلمة</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="row">
     <div class="row__head">
       <span class="row__num">١</span>
