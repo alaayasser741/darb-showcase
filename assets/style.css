@@ -15,6 +15,7 @@
   --line: rgba(242, 237, 228, 0.11);
   --line-strong: rgba(242, 237, 228, 0.2);
   --display: 'Aref Ruqaa', 'Amiri', Georgia, serif;
+  --brand: 'Reem Kufi', 'Aref Ruqaa', Georgia, serif;
   --body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --wrap: min(1180px, calc(100% - 40px));
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
@@ -125,7 +126,7 @@ p { margin: 0; }
 }
 
 .brand__word {
-  font-family: var(--display);
+  font-family: var(--brand);
   font-weight: 700;
   font-size: 26px;
   line-height: 1;
@@ -238,7 +239,7 @@ p { margin: 0; }
 
 .hero__mark {
   display: block;
-  font-family: var(--display);
+  font-family: var(--brand);
   font-weight: 700;
   font-size: clamp(100px, 19vw, 208px);
   line-height: 0.92;
@@ -798,7 +799,7 @@ p { margin: 0; }
 .foot__brand svg { width: 26px; height: 26px; color: var(--gold); }
 
 .foot__brand b {
-  font-family: var(--display);
+  font-family: var(--brand);
   font-weight: 700;
   font-size: 19px;
   line-height: 1;
