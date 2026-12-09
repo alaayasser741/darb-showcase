@@ -325,3 +325,47 @@
   color: var(--gold);
   margin-inline-start: 3px;
 }
+
+/* ---------- جملة الأماكن المحدودة ---------- */
+
+.pr-note {
+  margin-block-start: 16px;
+  max-width: 52ch;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--paper-soft);
+}
+
+/* ---------- ملاحظة تحت اسم المجموعة ---------- */
+
+.pr-group__note {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--gold);
+}
+
+/* ---------- بلوك البرمجة الخاصة ---------- */
+
+.pr-custom {
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-block: 22px 6px;
+  background: rgba(200, 169, 106, 0.055);
+}
+
+.pr-custom h3 {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.pr-custom p {
+  color: var(--paper-dim);
+  font-size: 14px;
+  line-height: 1.85;
+  max-width: 62ch;
+}
