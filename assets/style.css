@@ -982,3 +982,24 @@ html.js.fonts-ready .inv-hero__h { visibility: visible; }
   .cards--inv .card__t { font-size: 23px; }
 }
 
+
+/* ---------- زرار «شوف الـ١٥ كلهم» تحت فلتر الأعمال ---------- */
+
+.works__inv {
+  margin-block: -6px clamp(18px, 2.4vw, 26px);
+}
+
+.works__inv .btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  color: var(--gold);
+  border-color: rgba(200, 169, 106, 0.5);
+}
+
+.works__inv .btn:hover {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.works__inv .btn__ico { width: 16px; height: 16px; }
