@@ -989,6 +989,8 @@ html.js.fonts-ready .inv-hero__h { visibility: visible; }
   margin-block: -6px clamp(18px, 2.4vw, 26px);
 }
 
+.works__inv[hidden] { display: none; }
+
 .works__inv .btn {
   padding: 10px 20px;
   font-size: 14px;

@@ -26,6 +26,7 @@
   var cards = Array.prototype.slice.call(doc.querySelectorAll('.card'));
   var pills = Array.prototype.slice.call(doc.querySelectorAll('.pill[data-cat]'));
   var statusEl = doc.getElementById('works-status');
+  var invBtn = doc.querySelector('.works__inv');
   var worksEl = doc.getElementById('works');
   var baseTitle = doc.title;
   var current = '';
@@ -92,6 +93,11 @@
       var on = isAll ? !current : pill.getAttribute('data-cat') === current;
       pill.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+
+    /* زرار معرض الدعوات: بيظهر بس وانت على فلتر الدعوات */
+    if (invBtn) {
+      invBtn.hidden = !(current === 'invitations' || window.location.hash === '#invitations');
+    }
 
     if (statusEl) {
       statusEl.textContent = current
