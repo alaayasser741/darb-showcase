@@ -24,7 +24,7 @@
   };
 
   var cards = Array.prototype.slice.call(doc.querySelectorAll('.card'));
-  var pills = Array.prototype.slice.call(doc.querySelectorAll('[data-cat]'));
+  var pills = Array.prototype.slice.call(doc.querySelectorAll('.pill[data-cat]'));
   var statusEl = doc.getElementById('works-status');
   var worksEl = doc.getElementById('works');
   var baseTitle = doc.title;
