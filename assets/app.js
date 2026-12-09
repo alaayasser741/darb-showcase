@@ -160,6 +160,32 @@
         });
       }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
       rv.forEach(function (el) { io.observe(el); });
+
+      /* شبكة أمان: أي عنصر عدّاه المستخدم بتمرير سريع أو قفزة لينك يظهر فورًا
+         من غير ما يستنى المراقب، عشان مايفضلش قسم مخفي لو المراقب مالحقش */
+      var ticking = false;
+      function sweep() {
+        ticking = false;
+        var vh = window.innerHeight || 0;
+        rv.forEach(function (el) {
+          if (el.classList.contains('is-in')) return;
+          if (el.getBoundingClientRect().top < vh) {
+            el.classList.add('is-in');
+            io.unobserve(el);
+          }
+        });
+      }
+      function queueSweep() {
+        if (ticking) return;
+        ticking = true;
+        if (window.requestAnimationFrame) window.requestAnimationFrame(sweep);
+        else setTimeout(sweep, 16);
+      }
+      window.addEventListener('scroll', queueSweep, { passive: true });
+      window.addEventListener('resize', queueSweep);
+      window.addEventListener('load', sweep);
+      window.addEventListener('hashchange', queueSweep);
+      queueSweep();
     }
   } else {
     rv.forEach(function (el) { el.classList.add('is-in'); });
