@@ -25,6 +25,30 @@
   src: url('assets/fonts/ElMessiri-700-arabic.woff2') format('woff2'); }
 @font-face { font-family: 'Lalezar'; font-style: normal; font-weight: 400; font-display: swap;
   src: url('assets/fonts/Lalezar-400-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 900; font-display: swap;
+  src: url('assets/fonts/Cairo-900-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Changa'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url('assets/fonts/Changa-800-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Almarai'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url('assets/fonts/Almarai-800-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Alexandria'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url('assets/fonts/Alexandria-800-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('assets/fonts/Rubik-700-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo Bhaijaan 2'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url('assets/fonts/BalooBhaijaan2-800-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Lalezar'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('assets/fonts/Lalezar-400-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Rakkas'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('assets/fonts/Rakkas-400-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Kufam'; font-style: normal; font-weight: 900; font-display: swap;
+  src: url('assets/fonts/Kufam-900-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Kufi Arabic'; font-style: normal; font-weight: 900; font-display: swap;
+  src: url('assets/fonts/NotoKufiArabic-900-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Marhey'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('assets/fonts/Marhey-700-arabic.woff2') format('woff2'); }
+@font-face { font-family: 'Reem Kufi'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('assets/fonts/ReemKufi-700-arabic.woff2') format('woff2'); }
 
 :root {
   --ink: #0B0E0F;
@@ -85,6 +109,27 @@ body {
   margin: 14px 0 0; font-size: clamp(15px, 1.6vw, 18px); color: var(--paper-dim);
 }
 .foot { border-top: 1px solid var(--line); padding-block: 26px 46px; color: var(--paper-soft); font-size: 13.5px; }
+
+/* ---------- المجموعة التانية: تقيل وقوي / كوفي هندسي ---------- */
+.groupwrap { margin-block-start: clamp(40px, 6vw, 84px); border-block-start: 1px solid var(--line-strong); }
+.group { padding-block: clamp(30px, 4vw, 56px) 0; }
+.group + .group { border-block-start: 1px solid var(--line); margin-block-start: clamp(26px, 4vw, 44px); }
+.group__head { margin-block-end: clamp(18px, 2.6vw, 28px); }
+.group__h {
+  margin: 0 0 8px; font-family: 'Aref Ruqaa'; font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 38px); line-height: 1.5; color: var(--paper);
+}
+.group__sub { margin: 0; max-width: 56ch; font-size: 15px; color: var(--paper-soft); }
+.group .row { padding-block: clamp(24px, 3.2vw, 40px); }
+.lockup {
+  display: flex; align-items: center; gap: clamp(10px, 1.6vw, 18px);
+  padding-block: 0.1em 0.26em;
+}
+.mono {
+  width: clamp(38px, 5vw, 62px); height: auto; flex-shrink: 0;
+  color: var(--gold);
+}
+.lockup .row__mark { margin: 0; }
 </style>
 </head>
 <body>
@@ -186,6 +231,177 @@ body {
     <p class="row__tag" style="font-family:'Lalezar'">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
     <p class="row__small" style="font-family:'Lalezar'">استوديو تصميم وتطوير مواقع · المنصورة</p>
   </section>
+
+  <div class="groupwrap">
+<section class="group" id="heavy">
+  <div class="group__head">
+    <h2 class="group__h">تقيل وقوي</h2>
+    <p class="group__sub">حبر سميك وذيل عريض تحت الكلمة — صوت عالي على الشاشة.</p>
+  </div>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">القاهرة <span class="row__lat">Cairo</span></h3>
+          <p class="row__note">900 — هندسي تقيل، أشهر خط عربي حديث</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Cairo';font-weight:900">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Cairo';font-weight:900">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">تشانجا <span class="row__lat">Changa</span></h3>
+          <p class="row__note">800 — عريض بحواف مدببة، طاقة عالية</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Changa';font-weight:800">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Changa';font-weight:800">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">المراعي <span class="row__lat">Almarai</span></h3>
+          <p class="row__note">800 — تقيل نضيف، حروف مفتوحة</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Almarai';font-weight:800">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Almarai';font-weight:800">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">الإسكندرية <span class="row__lat">Alexandria</span></h3>
+          <p class="row__note">800 — تقيل بعرض واسع وطابع حديث</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Alexandria';font-weight:800">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Alexandria';font-weight:800">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">روبيك <span class="row__lat">Rubik</span></h3>
+          <p class="row__note">700 — تقيل مستدير الحواف، ودود</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Rubik';font-weight:700">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Rubik';font-weight:700">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">بالو بهيجان ٢ <span class="row__lat">Baloo Bhaijaan 2</span></h3>
+          <p class="row__note">800 — سميك ومدوّر، طابع مرح</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Baloo Bhaijaan 2';font-weight:800">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Baloo Bhaijaan 2';font-weight:800">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">لالزار <span class="row__lat">Lalezar</span></h3>
+          <p class="row__note">موجود فوق — عريض مستدير</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Lalezar';font-weight:400">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Lalezar';font-weight:400">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">ركّاس <span class="row__lat">Rakkas</span></h3>
+          <p class="row__note">موجود فوق — عرض مزخرف متداخل</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Rakkas';font-weight:400">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Rakkas';font-weight:400">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+</section>
+<section class="group" id="kufi">
+  <div class="group__head">
+    <h2 class="group__h">كوفي هندسي</h2>
+    <p class="group__sub">خطوط كوفي بزوايا وأطراف مدببة، شكل شعار مش نص.</p>
+  </div>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">كوفام <span class="row__lat">Kufam</span></h3>
+          <p class="row__note">900 — كوفي هندسي تقيل، أطراف حادة</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Kufam';font-weight:900">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Kufam';font-weight:900">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">نوتو كوفي <span class="row__lat">Noto Kufi Arabic</span></h3>
+          <p class="row__note">Black — كوفي كلاسيكي ثقيل ومتوازن</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Noto Kufi Arabic';font-weight:900">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Noto Kufi Arabic';font-weight:900">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">مرحّي <span class="row__lat">Marhey</span></h3>
+          <p class="row__note">700 — كوفي بلمسة مرحة، أطراف مائلة</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Marhey';font-weight:700">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Marhey';font-weight:700">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+    <article class="row">
+      <div class="row__head">
+        <div class="row__meta">
+          <h3 class="row__name">ريم كوفي <span class="row__lat">Reem Kufi</span></h3>
+          <p class="row__note">موجود فوق — كوفي هندسي نضيف</p>
+        </div>
+      </div>
+      <div class="lockup">
+        <svg class="mono" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1.4" y="1.4" width="45.2" height="45.2" rx="13" fill="none" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.6"/><path d="M14.5 35.5c0-8.6 5.6-10.4 9.6-10.4s9.6-1.8 9.6-10.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14.5" cy="35.5" r="3.1" fill="currentColor"/><circle cx="33.7" cy="14.7" r="3.1" fill="currentColor"/></svg>
+        <p class="row__mark" style="font-family:'Reem Kufi';font-weight:700">درب</p>
+      </div>
+      <p class="row__tag" style="font-family:'Reem Kufi';font-weight:700">موقع بيفتح في ثانية،<br>وبيقنع من أول شاشة.</p>
+    </article>
+</section>
+  </div>
 </main>
 
 <footer class="foot">
