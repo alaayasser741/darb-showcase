@@ -100,9 +100,14 @@
     }
 
     if (statusEl) {
-      statusEl.textContent = current
-        ? 'بنعرض ' + ar(shown) + ' من ' + ar(cards.length) + ' نموذج في ' + CATS[current] + '.'
-        : 'بنعرض كل الـ ' + ar(cards.length) + ' نموذج.';
+      /* كارت الدعوات بيفتح معرض فيه ١٦ تصميم، فالوصف بيخص المعرض مش عدد الكروت */
+      if (current === 'invitations') {
+        statusEl.textContent = 'بنعرض معرض الدعوات: ١٦ تصميم دعوة.';
+      } else {
+        statusEl.textContent = current
+          ? 'بنعرض ' + ar(shown) + ' من ' + ar(cards.length) + ' نموذج في ' + CATS[current] + '.'
+          : 'بنعرض كل الـ ' + ar(cards.length) + ' نموذج.';
+      }
     }
 
     doc.title = current ? CATS[current] + ' — درب' : baseTitle;
@@ -139,6 +144,10 @@
   });
 
   /* ---------- أول تحميل ---------- */
+
+  /* عدد «كل الأعمال» في الفلتر بيتحسب من الكروت نفسها عشان ما يغلطش لو الكروت اتغيرت */
+  var allPill = doc.querySelector('.pill[data-cat=""] i');
+  if (allPill) allPill.textContent = ar(cards.length);
 
   var initial = catFromUrl();
   apply(initial, { animate: false });

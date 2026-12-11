@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alaayasser741.github.io/darb-showcase/sitemap.xml
+Sitemap: https://darb-software.vercel.app/sitemap.xml
