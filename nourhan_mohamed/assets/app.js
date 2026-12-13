@@ -1,3 +1,4 @@
+
 (function () {
   'use strict';
 
@@ -12,26 +13,38 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-guest]'), function (el) {
     el.textContent = guest;
   });
+  if (guest === 'دعوة عامة') body.classList.add('no-guest');
 
   if (params.get('og') === '1') body.classList.add('og-mode');
 
   /* ---------- فتح الدعوة ---------- */
   var invitation = document.getElementById('invitation');
   var opened = false;
+  var pendingHeading = null;
+
+  function revealInvite() {
+    body.classList.remove('is-locked');
+    body.classList.remove('is-opening');
+    body.classList.add('is-open');
+    if (pendingHeading) {
+      try { pendingHeading.focus({ preventScroll: true }); } catch (e) { pendingHeading.focus(); }
+      pendingHeading = null;
+    }
+    window.scrollTo(0, 0);
+  }
+
   function openInvitation() {
     if (opened) return;
     opened = true;
-    body.classList.remove('is-locked');
-    body.classList.add('is-open');
     if (invitation) {
+      /* الدعوة بتتحضر تحت الغلاف عشان تبان وهي بتتفتح */
       invitation.hidden = false;
-      var heading = invitation.querySelector('[data-focus-target]') || invitation.querySelector('h2');
-      if (heading) {
-        heading.setAttribute('tabindex', '-1');
-        try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
-      }
+      pendingHeading = invitation.querySelector('[data-focus-target]') || invitation.querySelector('h2');
+      if (pendingHeading) pendingHeading.setAttribute('tabindex', '-1');
     }
-    window.scrollTo(0, 0);
+    if (reduceMotion) { revealInvite(); return; }
+    body.classList.add('is-opening');
+    window.setTimeout(revealInvite, 950);
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (btn) {
     btn.addEventListener('click', openInvitation);

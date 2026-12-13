@@ -45,38 +45,138 @@
 .music-pill .ico { width: 1.15rem; height: 1.15rem; }
 
 /* --------------------------------------------------------------------------
-   صورة العروسين: إطار زي إطار الغلاف، والصورة كاملة من غير قص للوشين
+   الغلاف: سطر «الدعوة موجهة إلى» اتشال، والهيرو بقى صورة العروسين خلفية
    -------------------------------------------------------------------------- */
-.photo {
-  max-width: 23rem;
-  margin: clamp(1.8rem, 6vw, 2.6rem) auto 0;
-}
-.photo__frame {
+.invite { padding-top: 0; }
+
+.invite__hero {
   position: relative;
+  max-width: none;
   margin: 0;
-  padding: 10px;
-  background: linear-gradient(180deg, rgba(255, 253, 251, .92), rgba(255, 250, 247, .88));
-  border: 1px solid rgba(185, 103, 112, .28);
-  border-radius: 3px;
-  box-shadow: 0 34px 64px -46px rgba(90, 40, 45, .55), 0 2px 0 rgba(255, 255, 255, .6) inset;
+  min-height: min(88svh, 44rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 clamp(1.1rem, 5vw, 2rem) clamp(2.2rem, 8vw, 3.4rem);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
 }
-.photo__frame::before {
+.hero__bg { position: absolute; inset: 0; z-index: -2; }
+.hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.invite__hero::after {
   content: "";
   position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(185, 103, 112, .16);
-  border-radius: 2px;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(58, 24, 28, 0) 0%,
+    rgba(58, 24, 28, .12) 34%,
+    rgba(58, 24, 28, .58) 68%,
+    rgba(45, 18, 22, .88) 100%);
 }
-.photo__frame img {
+.invite__hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(2.2rem, 6vw, 3.4rem);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(253, 247, 242, 0) 0%, rgba(253, 247, 242, .55) 45%, var(--paper) 92%);
+}
+.hero__inner { position: relative; z-index: 2; width: 100%; max-width: 34rem; }
+.invite__hero .bism { color: rgba(255, 248, 245, .92); text-shadow: 0 1px 12px rgba(40, 16, 20, .5); }
+.invite__hero .invite__names { color: #fff8f5; text-shadow: 0 2px 22px rgba(40, 16, 20, .55); }
+.invite__hero .invite__lead { color: #fff8f5; text-shadow: 0 1px 14px rgba(40, 16, 20, .5); }
+.invite__hero .invite__for { color: rgba(255, 248, 245, .88); }
+.invite__hero .invite__for strong { color: #fff8f5; }
+
+/* سطر «خصيصًا لـ» بيختفي لو الدعوة عامة (مفيش اسم ضيف) */
+.no-guest .invite__for { display: none; }
+
+/* --------------------------------------------------------------------------
+   صورة العروسين في دايرة في نص الدعوة (نفس أسلوب إطار المونوجرام)
+   -------------------------------------------------------------------------- */
+.portrait {
+  position: relative;
+  width: clamp(10.5rem, 44vw, 14rem);
+  aspect-ratio: 1 / 1;
+  margin: clamp(1.9rem, 6vw, 2.6rem) auto 0;
+  isolation: isolate;
+}
+.portrait__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f7e4e1;
+  box-shadow:
+    0 0 0 1px var(--rose),
+    0 0 0 5px var(--paper),
+    0 0 0 6px rgba(185, 103, 112, .45),
+    0 26px 54px -34px rgba(90, 40, 45, .65);
+}
+.portrait__frame img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 16;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 16%;
-  border-radius: 2px;
 }
-@media (min-width: 900px) {
-  .photo { max-width: 25rem; }
+.portrait__ring {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  color: var(--rose);
+  opacity: .5;
+  pointer-events: none;
+}
+.portrait__ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* --------------------------------------------------------------------------
+   أنيميشن فتح الدعوة: الكارت بيطلع وستارتين بيتفتحوا (≈0.95 ثانية)
+   -------------------------------------------------------------------------- */
+.is-opening .cover {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  min-height: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.is-opening .cover__card { animation: card-lift .55s cubic-bezier(.4, 0, .7, 1) both; }
+@keyframes card-lift {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(-14px) scale(.93); opacity: 0; }
+}
+.is-opening .cover::before,
+.is-opening .cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 5;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fdf3f0, transparent 70%),
+    var(--paper);
+  animation-duration: .62s;
+  animation-delay: .12s;
+  animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+  animation-fill-mode: both;
+}
+.is-opening .cover::before { left: 0; animation-name: curtain-left; border-right: 1px solid rgba(185, 103, 112, .22); box-shadow: 6px 0 24px -14px rgba(90, 40, 45, .5); }
+.is-opening .cover::after { right: 0; animation-name: curtain-right; border-left: 1px solid rgba(185, 103, 112, .22); box-shadow: -6px 0 24px -14px rgba(90, 40, 45, .5); }
+@keyframes curtain-left { from { transform: translateX(0); } to { transform: translateX(-101%); } }
+@keyframes curtain-right { from { transform: translateX(0); } to { transform: translateX(101%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-opening .cover__card,
+  .is-opening .cover::before,
+  .is-opening .cover::after { animation: none; }
 }
