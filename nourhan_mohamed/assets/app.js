@@ -82,43 +82,6 @@
     timer = window.setInterval(tick, 1000);
   }
 
-  /* ---------- شاشة تأكيد الحضور ---------- */
-  var modal = document.getElementById('rsvp');
-  var lastFocus = null;
-  function openModal() {
-    if (!modal) return;
-    lastFocus = document.activeElement;
-    modal.hidden = false;
-    body.classList.add('modal-open');
-    var first = modal.querySelector('[data-close]');
-    if (first) first.focus();
-  }
-  function closeModal() {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    body.classList.remove('modal-open');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-rsvp]'), function (btn) {
-    btn.addEventListener('click', openModal);
-  });
-  if (modal) {
-    Array.prototype.forEach.call(modal.querySelectorAll('[data-close]'), function (btn) {
-      btn.addEventListener('click', closeModal);
-    });
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeModal();
-      if (e.key === 'Tab' && !modal.hidden) {
-        var f = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
-        if (!f.length) return;
-        var first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-  }
-
   /* ---------- إضافة الموعد للتقويم (.ics) ---------- */
   function stamp(d) {
     var p = function (n) { return n < 10 ? '0' + n : String(n); };
