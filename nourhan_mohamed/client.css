@@ -85,9 +85,9 @@ body {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url('couple.jpg') 50% 14% / 124% auto no-repeat;
-  opacity: .035;
-  filter: blur(2px);
+  background: url('couple.jpg') 50% 14% / 118% auto no-repeat;
+  opacity: .08;
+  filter: blur(.5px);
   pointer-events: none;
 }
 
@@ -185,3 +185,18 @@ body {
   .is-opening .cover::before,
   .is-opening .cover::after { animation: none; }
 }
+
+/* فوتر «درب»: لينك للموقع مع علامة خفيفة إنه لينك */
+.brand__link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(185, 103, 112, .3);
+  padding-bottom: .2rem;
+  transition: border-color .25s ease, color .25s ease;
+}
+.brand__link .brand,
+.brand__link .brand__sub { display: block; margin: 0; }
+.brand__link .brand__sub { margin-top: .35em; }
+.brand__link:hover,
+.brand__link:focus-visible { color: var(--rose-deep); border-bottom-color: var(--rose-deep); }
