@@ -45,54 +45,59 @@
 .music-pill .ico { width: 1.15rem; height: 1.15rem; }
 
 /* --------------------------------------------------------------------------
-   الغلاف: سطر «الدعوة موجهة إلى» اتشال، والهيرو بقى صورة العروسين خلفية
+   الدعوة كلها جوه كارت واحد بعرض كارت الغلاف، وصورة العروسين طبقة خفيفة وراه
    -------------------------------------------------------------------------- */
-.invite { padding-top: 0; }
+main { padding: clamp(.7rem, 3vw, 1.6rem) clamp(.55rem, 3vw, 1.2rem) clamp(1.2rem, 4vw, 2.2rem); }
 
-.invite__hero {
-  position: relative;
-  max-width: none;
-  margin: 0;
-  min-height: min(88svh, 44rem);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 clamp(1.1rem, 5vw, 2rem) clamp(2.2rem, 8vw, 3.4rem);
-  overflow: hidden;
-  isolation: isolate;
-  text-align: center;
+body {
+  background:
+    radial-gradient(120% 60% at 0% 0%, #fbeae7, transparent 60%),
+    radial-gradient(100% 50% at 100% 100%, #f9ece3, transparent 65%),
+    var(--paper);
+  background-attachment: fixed;
 }
-.hero__bg { position: absolute; inset: 0; z-index: -2; }
-.hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-.invite__hero::after {
+
+.invite {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(33rem, 100%);
+  margin: 0 auto;
+  padding: clamp(1.9rem, 7cqw, 3rem) clamp(1.05rem, 5cqw, 2rem) 0;
+  background: linear-gradient(180deg, rgba(255, 253, 251, .97), rgba(255, 250, 247, .95));
+  border: 1px solid rgba(185, 103, 112, .22);
+  border-radius: 3px;
+  box-shadow: 0 40px 80px -50px rgba(90, 40, 45, .55), 0 2px 0 rgba(255, 255, 255, .6) inset;
+  overflow: hidden;
+}
+/* الإطار الداخلي الرفيع زي كارت الغلاف */
+.invite::after {
   content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 4;
+  border: 1px solid rgba(185, 103, 112, .16);
+  border-radius: 2px;
+  pointer-events: none;
+}
+/* صورة العروسين خفيفة جدًا ورا كل حاجة في الكارت */
+.invite__wash {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
+  background: url('couple.jpg') 50% 14% / 124% auto no-repeat;
+  opacity: .035;
+  filter: blur(2px);
   pointer-events: none;
-  background: linear-gradient(180deg,
-    rgba(58, 24, 28, 0) 0%,
-    rgba(58, 24, 28, .12) 34%,
-    rgba(58, 24, 28, .58) 68%,
-    rgba(45, 18, 22, .88) 100%);
 }
-.invite__hero::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(2.2rem, 6vw, 3.4rem);
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(253, 247, 242, 0) 0%, rgba(253, 247, 242, .55) 45%, var(--paper) 92%);
-}
-.hero__inner { position: relative; z-index: 2; width: 100%; max-width: 34rem; }
-.invite__hero .bism { color: rgba(255, 248, 245, .92); text-shadow: 0 1px 12px rgba(40, 16, 20, .5); }
-.invite__hero .invite__names { color: #fff8f5; text-shadow: 0 2px 22px rgba(40, 16, 20, .55); }
-.invite__hero .invite__lead { color: #fff8f5; text-shadow: 0 1px 14px rgba(40, 16, 20, .5); }
-.invite__hero .invite__for { color: rgba(255, 248, 245, .88); }
-.invite__hero .invite__for strong { color: #fff8f5; }
+
+.invite__hero { position: relative; max-width: none; margin: 0; text-align: center; }
+.hero__inner { position: relative; width: 100%; }
+
+/* المقاسات نسبة لعرض الكارت مش لعرض الشاشة */
+.bism { font-size: clamp(.8rem, 2.9cqw, .98rem); }
+.invite__names { font-size: clamp(2.85rem, 13cqw, 4.3rem); }
+.invite__lead { font-size: clamp(.95rem, 3.3cqw, 1.15rem); }
 
 /* سطر «خصيصًا لـ» بيختفي لو الدعوة عامة (مفيش اسم ضيف) */
 .no-guest .invite__for { display: none; }
@@ -102,7 +107,7 @@
    -------------------------------------------------------------------------- */
 .portrait {
   position: relative;
-  width: clamp(10.5rem, 44vw, 14rem);
+  width: clamp(9rem, 42cqw, 13rem);
   aspect-ratio: 1 / 1;
   margin: clamp(1.9rem, 6vw, 2.6rem) auto 0;
   isolation: isolate;
