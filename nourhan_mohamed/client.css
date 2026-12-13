@@ -3,8 +3,25 @@
    (المونوجرام اللاتيني + زرار الصوت الصغير + الغلاف من غير شريط النسخة التجريبية)
    ========================================================================== */
 
-/* الغلاف كان بيحسب شريط النسخة التجريبية (32px)، والشريط اتشال */
-.cover { min-height: 100svh; }
+/* الغلاف قد الشاشة بالظبط ومفيش سكرول عليه */
+body.is-locked { overflow: hidden; }
+.cover {
+  height: 100vh;
+  height: 100dvh;
+  height: 100svh;
+  min-height: 0;
+  padding: clamp(.6rem, 2svh, 3rem) 1.1rem;
+  overflow: hidden;
+}
+/* مقاسات الغلاف بتتقاس على ارتفاع الشاشة كمان عشان تبان كاملة على الشاشات القصيرة */
+.pslot[data-photo-slot="cover"] { --ps-size: clamp(5.6rem, min(38vw, 21svh), 10.6rem); }
+.cover__card { padding: clamp(1rem, 3.2svh, 3.4rem) clamp(1.3rem, 6vw, 2.6rem) clamp(.9rem, 2.8svh, 2.6rem); }
+.cover__names { font-size: clamp(2.6rem, min(20vw, 11svh), 6.6rem); }
+.cover__kicker { font-size: clamp(.74rem, 2.4svh, .92rem); }
+.rule { margin: .2rem auto .5rem; }
+.rule--below { margin: .1rem auto .6rem; }
+.cover__date { font-size: clamp(.86rem, 2.4svh, .98rem); }
+.btn-open { margin-top: clamp(.6rem, 2.4svh, 1.5rem); padding: .7em 2.1em; }
 
 /* المونوجرام: N & M بخط Italianno */
 /* إطار المونوجرام أكبر شوية عشان الحروف اللاتينية تبان كبيرة وواضحة */
@@ -47,8 +64,6 @@
 /* --------------------------------------------------------------------------
    الدعوة كلها جوه كارت واحد بعرض كارت الغلاف، وصورة العروسين طبقة خفيفة وراه
    -------------------------------------------------------------------------- */
-main { padding: clamp(.7rem, 3vw, 1.6rem) clamp(.55rem, 3vw, 1.2rem) clamp(1.2rem, 4vw, 2.2rem); }
-
 body {
   background:
     radial-gradient(120% 60% at 0% 0%, #fbeae7, transparent 60%),
@@ -61,8 +76,9 @@ body {
   position: relative;
   isolation: isolate;
   container-type: inline-size;
-  width: min(33rem, 100%);
-  margin: 0 auto;
+  width: auto;
+  max-width: min(33rem, calc(100% - 2 * clamp(.55rem, 3vw, 1.2rem)));
+  margin: clamp(.7rem, 3vw, 1.6rem) auto clamp(1.2rem, 4vw, 2.2rem);
   padding: clamp(1.9rem, 7cqw, 3rem) clamp(1.05rem, 5cqw, 2rem) 0;
   background: linear-gradient(180deg, rgba(255, 253, 251, .97), rgba(255, 250, 247, .95));
   border: 1px solid rgba(185, 103, 112, .22);
