@@ -20,8 +20,7 @@
     property: 'عقارات وتشطيبات',
     events: 'مناسبات',
     services: 'خدمات',
-    invitations: 'دعوات إلكترونية',
-    landing: 'لاندنج بيدجز'
+    invitations: 'دعوات إلكترونية'
   };
 
   var cards = Array.prototype.slice.call(doc.querySelectorAll('.card'));
