@@ -21,7 +21,8 @@
     events: 'مناسبات',
     services: 'خدمات',
     invitations: 'دعوات إلكترونية',
-    landing: 'لاندنج بيدجز'
+    landing: 'لاندنج بيدجز',
+    profile: 'صفحات شخصية'
   };
 
   var cards = Array.prototype.slice.call(doc.querySelectorAll('.card'));
